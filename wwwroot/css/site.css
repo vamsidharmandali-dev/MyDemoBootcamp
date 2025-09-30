@@ -1,0 +1,55 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.welcome-section {
+    position: relative;
+    background: url('/images/SHOP_WELCOME.jpg') no-repeat center center;
+    background-size: cover;   /* makes image cover full area */
+    height: 100vh;            /* full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+
+    font-size: 3rem;          /* increase size (1rem = ~16px) */
+    font-weight: 500;         /* make text bold (400 = normal, 700 = bold, 800 = extra-bold) */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6); /* optional: adds contrast on background */
+
+}
+
+.welcome-section .overlay {
+    background-color: rgba(255, 255, 255, 0.0); /* dark transparent layer */
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

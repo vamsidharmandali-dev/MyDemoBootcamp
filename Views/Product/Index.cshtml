@@ -1,0 +1,64 @@
+@model IEnumerable<Shop.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+
+
+<h1>Products</h1>
+<a href="/Product/Create" class="btn btn-primary mb-3">Add New Product</a>
+<a href="/Product/Delete" class="btn btn-danger mb-3">Delete Products</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price</td>
+                <td>
+                    @if(!string.IsNullOrEmpty(product.Image))
+                    {
+                        <img src="@product.Image" alt="@product.Name" style="max-width: 100px; max-height: 100px;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>
+                    @if(product.Quantity > 0)
+                    {
+                        <span class="text-success fw-bold">Available</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger fw-bold">Out of Stock</span>
+                    }
+                </td>
+                <td>
+                    @if(product.Quantity > 0)
+                    {
+                        <a href="/Product/AddCart/@product.Id" class="btn btn-secondary">Add to Cart</a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">
+                            Add to Cart
+                        </button>
+                    }
+                </td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

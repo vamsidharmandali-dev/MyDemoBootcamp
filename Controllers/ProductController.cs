@@ -68,8 +68,44 @@ public class ProductController : Controller
         }
         return RedirectToAction(nameof(Index));
     }
-    public IActionResult AddCart(int id)
+    public IActionResult AddCart(int id, int quantity = 1)
     {
+        var product = _context.Products.Find(id);
+        if (product == null)
+            return NotFound();
+
+        if (product.Quantity < quantity)
+        {
+            TempData["Error"] = $"Oops!!! Only {product.Quantity} items available currently.";
+            return RedirectToAction("Index");
+        }
+
+        // Add to cart logic here
+        var cartItem = _context.Carts.FirstOrDefault(c => c.ProductId == id);
+        if (cartItem != null)
+        {
+            cartItem.ProductQuantity += quantity;
+        }
+        else
+        {
+            _context.Carts.Add(new Cart
+            {
+                ProductId = id,
+                ProductQuantity = quantity,
+                ProductPrice = product.Price,
+                ProductName = product.Name,
+                ProductImage = product.Image
+            });
+        }
+
+        // Decrease available stock
+        product.Quantity -= quantity;
+
+        _context.SaveChanges();
+        TempData["Success"] = "Product added to cart successfully!";
+        return RedirectToAction("Index");
+
+        /*    
         // 1. Find product by Id
         var product = _context.Products.FirstOrDefault(p => p.Id == id);
 
@@ -111,5 +147,7 @@ public class ProductController : Controller
         _context.SaveChanges();
 
         return RedirectToAction("Index");
+
+        */
     }
 }

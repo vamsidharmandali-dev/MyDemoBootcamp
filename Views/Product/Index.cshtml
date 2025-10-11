@@ -17,6 +17,7 @@
             <th>Price</th>
             <th>Image</th>
             <th>Stock</th>
+            <th>Quantity</th>
         </tr>
     </thead>
     <tbody>
@@ -46,19 +47,61 @@
                     }
                 </td>
                 <td>
-                    @if(product.Quantity > 0)
+                    @if (product.Quantity > 0)
                     {
-                        <a href="/Product/AddCart/@product.Id" class="btn btn-secondary">Add to Cart</a>
+                        <div class="d-flex align-items-center">
+                            <input type="number"
+                                id="qty-@product.Id"
+                                min="1"
+                                max="@product.Quantity"
+                                value="1"
+                                class="form-control form-control-sm me-2"
+                                style="width: 80px;" />
+
+                            <button class="btn btn-secondary btn-sm"
+                                    onclick="addToCart(@product.Id, @product.Quantity)">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <div id="error-@product.Id" class="text-danger small mt-1" style="display:none;"></div>
                     }
                     else
                     {
-                        <button class="btn btn-secondary" disabled style="opacity:0.5; cursor:not-allowed;">
+                        <button class="btn btn-secondary btn-sm" disabled style="opacity:0.5; cursor:not-allowed;">
                             Add to Cart
                         </button>
                     }
                 </td>
-                
             </tr>
         }
     </tbody>
 </table>
+
+@section Scripts {
+    <script>
+        function addToCart(productId, availableQty) {
+            const qtyInput = document.getElementById(`qty-${productId}`);
+            const errorDiv = document.getElementById(`error-${productId}`);
+            const selectedQty = parseInt(qtyInput.value);
+
+            // Reset error message
+            errorDiv.style.display = 'none';
+            errorDiv.textContent = '';
+
+            if (selectedQty < 1) {
+                errorDiv.textContent = "Quantity must be at least 1.";
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (selectedQty > availableQty) {
+                errorDiv.textContent = `Oops!!! Only ${availableQty} are available currently.`;
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Redirect to AddCart action with quantity
+            window.location.href = `/Product/AddCart/${productId}?quantity=${selectedQty}`;
+        }
+    </script>
+}
